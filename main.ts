@@ -20,7 +20,10 @@
 const fs = require("node:fs");
 
 // ---- locate the single input file -----------------------------------------
-const inDir = "/input";
+// The grader mounts /input and /output; the local process driver hands the
+// same directories over as environment variables instead.
+const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const names = fs.readdirSync(inDir);
 let inName = names[0];
 for (let i = 1; i < names.length; i++) {
@@ -214,5 +217,5 @@ let out = "";
 for (let k = 0; k < topWords.length; k++) {
   out += topWords[k] + " " + topCounts[k] + "\n";
 }
-fs.mkdirSync("/output", { recursive: true });
-fs.writeFileSync("/output/" + id + ".out", out);
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(outDir + "/" + id + ".out", out);
